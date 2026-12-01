@@ -1,19 +1,19 @@
 class Solution {
 public:
     int lengthOfLongestSubstring(string s) {
-        ios_base::sync_with_stdio(false);
-        cin.tie(NULL);
         vector<int> lastseen(128,-1);
         int left=0;
-        int maxlength=0;
-        for(int right=0;right<s.length();right++)
+        int max1=0;
+        for(int right=0;right<s.size();right++)
         {
-            char currentchar=s[right];
-            if(lastseen[currentchar]>=left)
-            left=lastseen[currentchar]+1;
-            lastseen[currentchar]=right;
-            maxlength=max(maxlength,right-left+1);
+            char c=s[right];
+            if(lastseen[c]>=left)
+            {
+                left=lastseen[c]+1;
+            }
+            lastseen[c]=right;
+            max1=max(max1,right-left+1);
         }
-        return maxlength;
+        return max1;
     }
 };
