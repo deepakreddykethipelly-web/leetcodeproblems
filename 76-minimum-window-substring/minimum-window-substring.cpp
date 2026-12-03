@@ -1,39 +1,44 @@
 class Solution {
 public:
     string minWindow(string s, string t) {
-        ios_base::sync_with_stdio(false);
-        cin.tie(NULL);
-        vector<int>map(128,0);
-        for(char c:t)
+        if(t.size()>s.size())return "";
+        vector<int> needmap(126,0);
+        int need=0;
+        for(char i:t)
         {
-            map[c]++;
+if(needmap[i]==0)need++;
+needmap[i]++;
         }
-        int left=0,right=0;
-        int required=t.size();
+        vector<int>windowmap(126,0);
+        int left=0;
+        int have=0;
+        int startidx=0;
         int minlen=INT_MAX;
-        int startindex=0;
-        while(right<s.size())
+        for(int right=0;right<s.size();right++)
         {
-            if(map[s[right]]>0)
+            char c=s[right];
+            windowmap[c]++;
+            if(needmap[c]>0&&needmap[c]==windowmap[c])
             {
-                required--;
+                have++;
             }
-            map[s[right]]--;
-            while(required==0)
+            while(have==need)
             {
                 if(right-left+1<minlen)
                 {
                     minlen=right-left+1;
-                    startindex=left;
+                    startidx=left;
                 }
-                map[s[left]]++;
-                if(map[s[left]]>0){
-                    required++;
-                }
+                char d=s[left];
+                windowmap[d]--;
                 left++;
+                if(needmap[d]>0&&windowmap[d]<needmap[d])
+                {
+                    have--;
+                }
             }
-            right++;
         }
-        return minlen==INT_MAX?"":s.substr(startindex,minlen);
+        if(minlen==INT_MAX)return "";
+        return s.substr(startidx,minlen);
     }
 };
