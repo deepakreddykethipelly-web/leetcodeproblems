@@ -23,25 +23,22 @@ public:
         curr=curr->next;
         n++;
     }
-    vector<int> reorder;
-    ListNode* p1=head;
+    curr=head;
+    ListNode* p1=head->next;
     ListNode* p2=node;
-    for(int index=0;index<n;index++)
+    for(int index=1;index<n;index++)
     {
         if(index%2==0){
-            reorder.push_back(p1->val);
+            curr->next=p1;
             p1=p1->next;
+            curr=curr->next;
         }
         else{
-            reorder.push_back(p2->val);
+            curr->next=p2;
             p2=p2->next;
+            curr=curr->next;
         }
     }
-    curr=head;
-    for(int i=0;i<n;i++)
-    {
-        curr->val=reorder[i];
-        curr=curr->next;
-    }
+    curr->next=nullptr;
     }
 };
